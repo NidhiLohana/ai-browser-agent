@@ -18,9 +18,6 @@ app = FastAPI()
 
 create_tables()
 
-# -----------------------------------
-# CORS
-# -----------------------------------
 
 app.add_middleware(
     CORSMiddleware,
@@ -31,17 +28,10 @@ app.add_middleware(
 )
 
 
-# -----------------------------------
-# Request Model
-# -----------------------------------
 
 class UserMessage(BaseModel):
     message: str
 
-
-# -----------------------------------
-# Create New Chat
-# -----------------------------------
 
 @app.post("/chat/new")
 def new_chat():
@@ -55,19 +45,12 @@ def new_chat():
     }
 
 
-# -----------------------------------
-# Sidebar Chats
-# -----------------------------------
-
 @app.get("/chats")
 def get_chats():
 
     return get_all_chats()
 
 
-# -----------------------------------
-# Load Messages
-# -----------------------------------
 
 @app.get("/chat/{chat_id}")
 def load_chat(chat_id: str):
@@ -75,21 +58,16 @@ def load_chat(chat_id: str):
     return get_messages(chat_id)
 
 
-# -----------------------------------
-# Send Message
-# -----------------------------------
 
 @app.post("/chat/{chat_id}")
 def chat(chat_id: str, user: UserMessage):
 
-    # Save user message
     add_message(
         chat_id,
         "user",
         user.message,
     )
 
-    # Update sidebar title if first message
     title = get_chat_title(chat_id)
 
     if title == "New Chat":
@@ -103,12 +81,10 @@ def chat(chat_id: str, user: UserMessage):
     assistant_response =main.assistant_reply(user.message,chat_id)
 
 
-    # Save assistant response
     add_message(
         chat_id,
         "assistant",
         assistant_response,
     )
 
-    # Return entire conversation
     return get_messages(chat_id)

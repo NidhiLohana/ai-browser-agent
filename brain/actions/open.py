@@ -8,7 +8,7 @@ def _run_with_retry(fn, **kwargs):
             agent = get_agent()
             method = getattr(agent, fn)
             return method(**kwargs)
-        except Exception as e:          # broaden: catches TypeError/AttributeError too
+        except Exception as e:         
             last_error = e
             continue
     print(f"Browser action failed after retries: {last_error}")

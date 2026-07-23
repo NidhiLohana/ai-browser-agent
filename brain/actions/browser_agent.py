@@ -62,16 +62,11 @@ class BrowserAgent:
         return result
 
     def _settle(self, page):
-        """
-        Best-effort extra settle time for late content (ads, lazy images).
-        Bounded and non-fatal — if the page never goes idle, we just move on.
-        """
         try:
             page.wait_for_load_state("networkidle", timeout=5000)
         except Exception:
-            pass  # fine, page is usable even if background requests never stop
+            pass 
 
-    # ---- actions: each opens a NEW tab, current tab is left untouched ----
     def do_open_website(self, url: str):
         def _action(agent):
             page = agent.browser.new_page()
